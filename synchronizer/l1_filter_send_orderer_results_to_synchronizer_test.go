@@ -1,11 +1,9 @@
 package synchronizer
 
 import (
-	"math/big"
 	"testing"
 
 	"github.com/0xPolygonHermez/zkevm-node/etherman"
-	types "github.com/ethereum/go-ethereum/core/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -287,7 +285,7 @@ func newDataPackage(fromBlock, toBlock uint64) *l1SyncMessage {
 				fromBlock: fromBlock,
 				toBlock:   toBlock,
 			},
-			lastBlockOfRange: types.NewBlock(&types.Header{Number: big.NewInt(int64(toBlock))}, nil, nil, nil, nil),
+			lastBlockOfRange: testEtherBlockFromNumber(int64(toBlock)),
 		},
 		dataIsValid: true,
 		ctrlIsValid: false,

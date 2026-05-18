@@ -3,13 +3,11 @@ package synchronizer
 import (
 	"context"
 	"errors"
-	"math/big"
 	"testing"
 	"time"
 
 	"github.com/0xPolygonHermez/zkevm-node/etherman"
 	"github.com/ethereum/go-ethereum/common"
-	types "github.com/ethereum/go-ethereum/core/types"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 )
@@ -51,7 +49,7 @@ func TestGivenConsumerWhenFailsToProcessRollupThenDontKnownLastEthBlock(t *testi
 		},
 		blocks:           []etherman.Block{},
 		order:            map[common.Hash][]etherman.Order{},
-		lastBlockOfRange: types.NewBlock(&types.Header{Number: big.NewInt(123)}, nil, nil, nil, nil),
+		lastBlockOfRange: testEtherBlockFromNumber(123),
 	}
 	data.syncMock.
 		On("processBlockRange", mock.Anything, mock.Anything).
@@ -99,7 +97,7 @@ func TestGivenConsumerWhenNextBlockNumberIsNoSetThenAcceptAnythingAndProcess(t *
 		},
 		blocks:           []etherman.Block{},
 		order:            map[common.Hash][]etherman.Order{},
-		lastBlockOfRange: types.NewBlock(&types.Header{Number: big.NewInt(123)}, nil, nil, nil, nil),
+		lastBlockOfRange: testEtherBlockFromNumber(123),
 	}
 
 	data.ch <- *newL1SyncMessageData(&responseRollupInfoByBlockRange)
@@ -126,7 +124,7 @@ func TestGivenConsumerWhenNextBlockNumberIsNoSetThenFirstRollupInfoSetIt(t *test
 		},
 		blocks:           []etherman.Block{},
 		order:            map[common.Hash][]etherman.Order{},
-		lastBlockOfRange: types.NewBlock(&types.Header{Number: big.NewInt(123)}, nil, nil, nil, nil),
+		lastBlockOfRange: testEtherBlockFromNumber(123),
 	}
 	// Fist package set highestBlockProcessed
 	data.ch <- *newL1SyncMessageData(&responseRollupInfoByBlockRange)

@@ -116,8 +116,10 @@ func TestForcedBatch(t *testing.T) {
 			ctx := args[0].(context.Context)
 			parentHash := common.HexToHash("0x111")
 			ethHeader := &ethTypes.Header{Number: big.NewInt(1), ParentHash: parentHash}
-			ethBlock := ethTypes.NewBlockWithHeader(ethHeader)
-			lastBlock := &state.Block{BlockHash: ethBlock.Hash(), BlockNumber: ethBlock.Number().Uint64()}
+			ethBlockInner := ethTypes.NewBlockWithHeader(ethHeader)
+			ethBlock := &etherman.EtherBlock{Block: ethBlockInner, BlockHash: ethBlockInner.Hash()}
+			ethHeaderWrap := &etherman.EtherHeader{Header: ethHeader, BlockHash: ethBlockInner.Hash()}
+			lastBlock := &state.Block{BlockHash: ethBlock.Hash(), BlockNumber: ethBlock.NumberU64()}
 
 			m.State.
 				On("GetLastBlock", ctx, m.DbTx).
@@ -168,7 +170,7 @@ func TestForcedBatch(t *testing.T) {
 			var n *big.Int
 			m.Etherman.
 				On("HeaderByNumber", mock.Anything, n).
-				Return(ethHeader, nil).
+				Return(ethHeaderWrap, nil).
 				Once()
 
 			t := time.Now()
@@ -363,8 +365,10 @@ func TestSequenceForcedBatch(t *testing.T) {
 			ctx := args[0].(context.Context)
 			parentHash := common.HexToHash("0x111")
 			ethHeader := &ethTypes.Header{Number: big.NewInt(1), ParentHash: parentHash}
-			ethBlock := ethTypes.NewBlockWithHeader(ethHeader)
-			lastBlock := &state.Block{BlockHash: ethBlock.Hash(), BlockNumber: ethBlock.Number().Uint64()}
+			ethBlockInner := ethTypes.NewBlockWithHeader(ethHeader)
+			ethBlock := &etherman.EtherBlock{Block: ethBlockInner, BlockHash: ethBlockInner.Hash()}
+			ethHeaderWrap := &etherman.EtherHeader{Header: ethHeader, BlockHash: ethBlockInner.Hash()}
+			lastBlock := &state.Block{BlockHash: ethBlock.Hash(), BlockNumber: ethBlock.NumberU64()}
 
 			m.State.
 				On("GetLastBlock", ctx, m.DbTx).
@@ -415,7 +419,7 @@ func TestSequenceForcedBatch(t *testing.T) {
 			var n *big.Int
 			m.Etherman.
 				On("HeaderByNumber", ctx, n).
-				Return(ethHeader, nil).
+				Return(ethHeaderWrap, nil).
 				Once()
 
 			sequencedForceBatch := etherman.SequencedForceBatch{

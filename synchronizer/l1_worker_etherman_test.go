@@ -161,7 +161,7 @@ func TestIfRollupInfoFailGettingLastBlockContainBlockRange(t *testing.T) {
 
 	mockEtherman.
 		On("EthBlockByNumber", mock.Anything, blockRange.toBlock).
-		Return(ethTypes.NewBlockWithHeader(&ethTypes.Header{Number: big.NewInt(int64(blockRange.toBlock))}), fmt.Errorf("error")).
+		Return(testEtherBlockNewWithHeader(&ethTypes.Header{Number: big.NewInt(int64(blockRange.toBlock))}), fmt.Errorf("error")).
 		Once()
 	mockEtherman.
 		On("GetRollupInfoByBlockRange", mock.Anything, blockRange.fromBlock, mock.Anything).
@@ -188,7 +188,7 @@ func TestIfRollupInfoFailGettingRollupContainBlockRange(t *testing.T) {
 
 	mockEtherman.
 		On("EthBlockByNumber", mock.Anything, blockRange.toBlock).
-		Return(ethTypes.NewBlockWithHeader(&ethTypes.Header{Number: big.NewInt(int64(blockRange.toBlock))}), nil).
+		Return(testEtherBlockNewWithHeader(&ethTypes.Header{Number: big.NewInt(int64(blockRange.toBlock))}), nil).
 		Maybe()
 	mockEtherman.
 		On("GetRollupInfoByBlockRange", mock.Anything, blockRange.fromBlock, mock.Anything).
@@ -215,7 +215,7 @@ func TestIfRollupInfoFailPreviousBlockContainBlockRange(t *testing.T) {
 
 	mockEtherman.
 		On("EthBlockByNumber", mock.Anything, blockRange.toBlock).
-		Return(ethTypes.NewBlockWithHeader(&ethTypes.Header{Number: big.NewInt(int64(blockRange.toBlock))}), nil).
+		Return(testEtherBlockNewWithHeader(&ethTypes.Header{Number: big.NewInt(int64(blockRange.toBlock))}), nil).
 		Maybe()
 	mockEtherman.
 		On("GetRollupInfoByBlockRange", mock.Anything, blockRange.fromBlock, mock.Anything).
@@ -223,7 +223,7 @@ func TestIfRollupInfoFailPreviousBlockContainBlockRange(t *testing.T) {
 		Maybe()
 	mockEtherman.
 		On("EthBlockByNumber", mock.Anything, blockRange.fromBlock-1).
-		Return(ethTypes.NewBlockWithHeader(&ethTypes.Header{Number: big.NewInt(int64(blockRange.fromBlock - 1))}), fmt.Errorf("error")).
+		Return(testEtherBlockNewWithHeader(&ethTypes.Header{Number: big.NewInt(int64(blockRange.fromBlock - 1))}), fmt.Errorf("error")).
 		Once()
 
 	err := sut.asyncRequestRollupInfoByBlockRange(ctx, ch, &wg, request)
@@ -243,7 +243,7 @@ func expectedCallsForEmptyRollupInfo(mockEtherman *ethermanMock, blockRange bloc
 	if getRollupError == nil {
 		mockEtherman.
 			On("EthBlockByNumber", mock.Anything, blockRange.toBlock).
-			Return(ethTypes.NewBlockWithHeader(&ethTypes.Header{Number: big.NewInt(int64(blockRange.toBlock))}), ethBlockError).
+			Return(testEtherBlockNewWithHeader(&ethTypes.Header{Number: big.NewInt(int64(blockRange.toBlock))}), ethBlockError).
 			Once()
 	}
 }

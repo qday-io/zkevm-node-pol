@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	ethman "github.com/0xPolygonHermez/zkevm-node/etherman"
 	ethTypes "github.com/ethereum/go-ethereum/core/types"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
@@ -19,7 +20,7 @@ func TestExploratoryL1Get(t *testing.T) {
 	header.Number = big.NewInt(150)
 	etherman.
 		On("HeaderByNumber", mock.Anything, mock.Anything).
-		Return(header, nil).
+		Return(&ethman.EtherHeader{Header: header, BlockHash: header.Hash()}, nil).
 		Once()
 
 	err := sut.initialize(context.Background())
@@ -117,12 +118,12 @@ func setupNoResetCall(t *testing.T) (*l1RollupInfoProducer, []*ethermanMock, cha
 	return sut, ethermansMock, resultChannel
 }
 
-func expectedForGettingL1LastBlock(t *testing.T, etherman *ethermanMock, blockNumber int64) {
+func expectedForGettingL1LastBlock(t *testing.T, em *ethermanMock, blockNumber int64) {
 	header := new(ethTypes.Header)
 	header.Number = big.NewInt(blockNumber)
-	etherman.
+	em.
 		On("HeaderByNumber", mock.Anything, mock.Anything).
-		Return(header, nil).
+		Return(&ethman.EtherHeader{Header: header, BlockHash: header.Hash()}, nil).
 		Maybe()
 }
 
